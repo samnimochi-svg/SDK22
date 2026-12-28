@@ -5,6 +5,7 @@ import com.example.R
 import com.example.adb.AdbManager
 import com.example.model.AdbState
 import com.example.model.ApkInfo
+import com.example.security.AppIntegrityGuard
 import io.github.muntashirakon.adb.AdbStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -24,6 +25,13 @@ object AdbInstaller {
         apkInfo: ApkInfo,
         onProgress: (String) -> Unit
     ): InstallResult = withContext(Dispatchers.IO) {
+        if (!AppIntegrityGuard.verify(context).isValid) {
+            return@withContext InstallResult.Failure(
+                -100,
+                context.getString(R.string.integrity_error_desc),
+                null
+            )
+        }
         val adbManager = AdbManager.getInstance(context)
 
         // 1. Verify ADB connection; auto-reconnect if connection was dropped

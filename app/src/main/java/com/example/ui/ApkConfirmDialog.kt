@@ -568,10 +568,26 @@ private fun WarningBox(
     description: String,
     level: RiskLevel
 ) {
+    val isDark = androidx.compose.foundation.isSystemInDarkTheme()
     val (bgColor, borderColor, textColor, icon) = when (level) {
-        RiskLevel.SAFE -> Quadruple(GreenSafeBg, GreenSafe, GreenSafe, Icons.Default.CheckCircle)
-        RiskLevel.WARNING -> Quadruple(AmberWarnBg, AmberWarn, AmberWarn, Icons.Default.Warning)
-        RiskLevel.DANGEROUS -> Quadruple(RedDangerBg, RedDanger, RedDanger, Icons.Default.Error)
+        RiskLevel.SAFE -> Quadruple<Color, Color, Color, androidx.compose.ui.graphics.vector.ImageVector>(
+            if (isDark) Color(0xFF064E3B) else GreenSafeBg,
+            GreenSafe,
+            GreenSafe,
+            Icons.Default.CheckCircle
+        )
+        RiskLevel.WARNING -> Quadruple<Color, Color, Color, androidx.compose.ui.graphics.vector.ImageVector>(
+            if (isDark) Color(0xFF78350F) else AmberWarnBg,
+            AmberWarn,
+            AmberWarn,
+            Icons.Default.Warning
+        )
+        RiskLevel.DANGEROUS -> Quadruple<Color, Color, Color, androidx.compose.ui.graphics.vector.ImageVector>(
+            if (isDark) Color(0xFF7F1D1D) else RedDangerBg,
+            RedDanger,
+            RedDanger,
+            Icons.Default.Error
+        )
     }
 
     Card(
@@ -605,7 +621,7 @@ private fun WarningBox(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = if (isDark) Color(0xFFE2E8F0) else MaterialTheme.colorScheme.onSurface
                 )
             }
         }

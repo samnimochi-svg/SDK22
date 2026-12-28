@@ -340,11 +340,12 @@ private fun AdbStatusCard(
     val statusText: Color
     val statusIcon: ImageVector
 
+    val isDark = androidx.compose.foundation.isSystemInDarkTheme()
     when (status.state) {
         AdbState.CONNECTED -> {
             stateTitle = stringResource(R.string.adb_state_connected_title)
             stateDesc = stringResource(R.string.adb_state_connected_desc, status.host, status.port)
-            statusBg = GreenSafeBg
+            statusBg = if (isDark) Color(0xFF064E3B) else GreenSafeBg
             statusBorder = GreenSafe
             statusText = GreenSafe
             statusIcon = Icons.Default.CheckCircle
@@ -360,7 +361,7 @@ private fun AdbStatusCard(
         AdbState.UNPAIRED -> {
             stateTitle = stringResource(R.string.adb_state_unpaired_title)
             stateDesc = stringResource(R.string.adb_state_unpaired_desc)
-            statusBg = AmberWarnBg
+            statusBg = if (isDark) Color(0xFF78350F) else AmberWarnBg
             statusBorder = AmberWarn
             statusText = AmberWarn
             statusIcon = Icons.Default.Warning
@@ -368,7 +369,7 @@ private fun AdbStatusCard(
         AdbState.ERROR -> {
             stateTitle = stringResource(R.string.adb_state_error_title)
             stateDesc = status.errorMessage ?: stringResource(R.string.adb_state_error_desc, "Error")
-            statusBg = RedDangerBg
+            statusBg = if (isDark) Color(0xFF7F1D1D) else RedDangerBg
             statusBorder = RedDanger
             statusText = RedDanger
             statusIcon = Icons.Default.Error

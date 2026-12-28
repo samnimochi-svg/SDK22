@@ -6,6 +6,7 @@ import android.os.Build
 import android.util.Log
 import com.example.model.AdbState
 import com.example.model.AdbStatus
+import com.example.security.AppIntegrityGuard
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -192,6 +193,10 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
     }
 
     suspend fun pairDevice(host: String, port: Int, pairingCode: String): Result<Unit> = withContext(Dispatchers.IO) {
+        val ctx = appContext
+        if (ctx != null && !AppIntegrityGuard.verify(ctx).isValid) {
+            return@withContext Result.failure(SecurityException("Integrity verification failed"))
+        }
         val targetHost = host.trim().ifEmpty { "127.0.0.1" }
         _status.value = _status.value.copy(isConnecting = true, errorMessage = null)
         try {
@@ -231,6 +236,10 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
     }
 
     suspend fun connectDevice(host: String, port: Int): Result<Unit> = withContext(Dispatchers.IO) {
+        val ctx = appContext
+        if (ctx != null && !AppIntegrityGuard.verify(ctx).isValid) {
+            return@withContext Result.failure(SecurityException("Integrity verification failed"))
+        }
         val targetHost = host.trim().ifEmpty { "127.0.0.1" }
         _status.value = _status.value.copy(isConnecting = true, errorMessage = null)
         try {

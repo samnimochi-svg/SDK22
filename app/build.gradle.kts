@@ -1,4 +1,9 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.security.KeyStore
+import java.security.MessageDigest
+import java.util.Base64
 
 plugins {
   alias(libs.plugins.android.application)
@@ -7,6 +12,45 @@ plugins {
   alias(libs.plugins.roborazzi)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
+}
+
+fun toHexLower(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+
+fun xorObfuscate(plainBytes: ByteArray, salt: String): Pair<String, String> {
+  val md = MessageDigest.getInstance("SHA-256")
+  val seed = md.digest((salt + ":" + toHexLower(plainBytes)).toByteArray(Charsets.UTF_8))
+  val mask = ByteArray(plainBytes.size) { i ->
+    if (i < seed.size) seed[i] else md.digest(byteArrayOf(seed[i % seed.size], i.toByte()))[0]
+  }
+  val masked = ByteArray(plainBytes.size) { i -> (plainBytes[i].toInt() xor mask[i].toInt()).toByte() }
+  return toHexLower(masked) to toHexLower(mask)
+}
+
+fun extractCertSha256Bytes(
+  storeFile: File?,
+  storePassword: String?,
+  keyAlias: String?,
+  base64Fallback: File? = null
+): ByteArray? {
+  val rawBytes: ByteArray = when {
+    storeFile != null && storeFile.exists() -> storeFile.readBytes()
+    base64Fallback != null && base64Fallback.exists() ->
+      Base64.getDecoder().decode(base64Fallback.readText().replace("\\s".toRegex(), ""))
+    else -> return null
+  }
+  val passwordChars = storePassword?.toCharArray()
+  for (type in listOf("PKCS12", "JKS", KeyStore.getDefaultType())) {
+    try {
+      val ks = KeyStore.getInstance(type)
+      ks.load(ByteArrayInputStream(rawBytes), passwordChars)
+      val resolvedAlias = keyAlias?.takeIf { ks.containsAlias(it) }
+        ?: ks.aliases().toList().firstOrNull { ks.isKeyEntry(it) || ks.isCertificateEntry(it) }
+        ?: continue
+      val cert = ks.getCertificate(resolvedAlias) ?: continue
+      return MessageDigest.getInstance("SHA-256").digest(cert.encoded)
+    } catch (_: Exception) {}
+  }
+  return null
 }
 
 android {
@@ -21,6 +65,13 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    val (pkgA, pkgB) = xorObfuscate(
+      (applicationId ?: "").toByteArray(Charsets.UTF_8),
+      "SDK22_PKG_GUARD_V1"
+    )
+    buildConfigField("String", "EXPECTED_PKG_A", "\"$pkgA\"")
+    buildConfigField("String", "EXPECTED_PKG_B", "\"$pkgB\"")
   }
 
   signingConfigs {
@@ -45,7 +96,8 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       val releaseConfig = signingConfigs.findByName("release")
       if (releaseConfig != null) {
@@ -54,8 +106,51 @@ android {
         // Fallback to debugConfig so "Build APK" works cleanly in Android Studio without requiring a pre-existing keystore
         signingConfig = signingConfigs.getByName("debugConfig")
       }
+
+      // Compute expected signing certificate SHA-256 at build time (supports Generate Signed APK, release keystore, or debugConfig)
+      val injectedStorePath = providers.gradleProperty("android.injected.signing.store.file").orNull
+      val injectedStorePass = providers.gradleProperty("android.injected.signing.store.password").orNull
+      val injectedKeyAlias = providers.gradleProperty("android.injected.signing.key.alias").orNull
+      val envCertSha256 = providers.environmentVariable("RELEASE_CERT_SHA256").orNull
+        ?.replace(":", "")?.trim()?.takeIf { it.length == 64 }
+
+      val certSha256Bytes: ByteArray? = when {
+        envCertSha256 != null -> envCertSha256.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        injectedStorePath != null -> extractCertSha256Bytes(
+          file(injectedStorePath),
+          injectedStorePass,
+          injectedKeyAlias
+        )
+        releaseConfig != null -> extractCertSha256Bytes(
+          releaseConfig.storeFile,
+          releaseConfig.storePassword,
+          releaseConfig.keyAlias
+        )
+        else -> {
+          val debugCfg = signingConfigs.getByName("debugConfig")
+          extractCertSha256Bytes(
+            debugCfg.storeFile,
+            debugCfg.storePassword,
+            debugCfg.keyAlias,
+            file("${rootDir}/debug.keystore.base64")
+          )
+        }
+      }
+
+      if (certSha256Bytes != null && certSha256Bytes.size == 32) {
+        val (sigA, sigB) = xorObfuscate(certSha256Bytes, "SDK22_SIG_GUARD_V1")
+        buildConfigField("String", "EXPECTED_SIG_A", "\"$sigA\"")
+        buildConfigField("String", "EXPECTED_SIG_B", "\"$sigB\"")
+      } else {
+        buildConfigField("String", "EXPECTED_SIG_A", "\"\"")
+        buildConfigField("String", "EXPECTED_SIG_B", "\"\"")
+      }
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+    debug {
+      signingConfig = signingConfigs.getByName("debugConfig")
+      buildConfigField("String", "EXPECTED_SIG_A", "\"\"")
+      buildConfigField("String", "EXPECTED_SIG_B", "\"\"")
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -69,6 +164,15 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+  packaging {
+    resources {
+      excludes += setOf(
+        "META-INF/version-control-info.textproto",
+        "META-INF/LICENSE*",
+        "META-INF/NOTICE*"
+      )
+    }
   }
 }
 

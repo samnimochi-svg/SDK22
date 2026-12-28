@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.RemoteInput
 import com.example.R
+import com.example.security.AppIntegrityGuard
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -13,6 +14,7 @@ class AdbPairingReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent == null) return
+        if (!AppIntegrityGuard.verify(context).isValid) return
         val remoteInput = RemoteInput.getResultsFromIntent(intent) ?: return
         val inputCodeRaw = remoteInput.getCharSequence(AdbNotificationHelper.KEY_PAIRING_CODE)?.toString()?.trim() ?: return
         if (inputCodeRaw.isEmpty()) return

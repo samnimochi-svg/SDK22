@@ -200,4 +200,9 @@
     <string name="settings_security_policy_desc">Every APK is verified through full static security audit (signature verification, high-risk permission breakdown, target SDK analysis) with explicit user consent before installation.</string>
     <string name="notification_auto_sent_hint">Pairing notification posted automatically. You can enter the 6-digit code directly from the notification while staying on the Developer Options screen.</string>
     <string name="btn_open_dev_settings_notification">Open Developer Options &amp; Enter via Notification</string>
+
+    <!-- Integrity Verification -->
+    <string name="integrity_error_title">App Integrity Verification Failed</string>
+    <string name="integrity_error_desc">Unauthorized modification, repackaging, or tampering was detected. For your security, this application cannot run.</string>
+    <string name="integrity_btn_exit">Exit App</string>
 </resources>

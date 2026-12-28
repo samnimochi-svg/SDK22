@@ -200,4 +200,9 @@
     <string name="settings_security_policy_desc">不正なアプリや危険な権限の侵入を防ぐため、すべてのAPKは署名検証・危険権限の解析・targetSDK判定を実施した上で、ユーザーの明示的な確認を経てインストールされます。</string>
     <string name="notification_auto_sent_hint">ペア設定用の通知を自動表示しました。開発者オプション画面を開いたまま、上部通知ポップアップをタップして画面の6桁コードをその場ですぐに入力・送信できます。</string>
     <string name="btn_open_dev_settings_notification">開発者オプションを開く (通知からコード入力)</string>
+
+    <!-- Integrity Verification -->
+    <string name="integrity_error_title">アプリの整合性検証に失敗しました</string>
+    <string name="integrity_error_desc">不正なリビルド（改ざん・再署名）または異常なデバッグ環境が検出されたため、セキュリティ保護のため起動を停止しました。</string>
+    <string name="integrity_btn_exit">アプリを終了</string>
 </resources>
