@@ -217,7 +217,7 @@ APK 選択時に端末ローカルで自動監査し、3段階のリスクレベ
 
 ## 🔒 アプリが使用する権限
 
-最小限の権限のみを要求し、不要なレガシー権限（`READ_PHONE_STATE` / `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`）はマニフェストで明示的に除外しています。
+最小限の**2つの権限のみ**を要求します。ストレージ権限・電話状態権限・ネットワーク状態権限などの不要な権限は使用していません。
 
 <table>
   <tr>
@@ -230,12 +230,6 @@ APK 選択時に端末ローカルで自動監査し、3段階のリスクレベ
     <td>
       <b>🌐 <code>INTERNET</code></b><br />
       端末内（<code>127.0.0.1</code>）でのローカルワイヤレスデバッグ接続のみに使用します。
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <b>📶 <code>ACCESS_NETWORK_STATE</code></b><br />
-      ワイヤレスデバッグが利用可能な Wi-Fi 接続状態の確認に使用します。
     </td>
   </tr>
 </table>
@@ -261,6 +255,23 @@ APK 選択時に端末ローカルで自動監査し、3段階のリスクレベ
 - **バックアップ除外**: `android:allowBackup="false"` およびローカル ADB 鍵（`adb_key.pk8` / `adb_cert.der`）のクラウド・端末間転送除外
 
 </details>
+
+---
+
+## 📜 サードパーティ OSS クレジット
+
+本アプリは以下のオープンソースライブラリ（すべて GPL-3.0 互換または Classpath Exception 適用済み）を利用しています。詳細は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) をご覧ください。
+
+| ライブラリ | ライセンス |
+| :--- | :--- |
+| `libadb-android` (Muntashir Al-Islam) | GPL-3.0-or-later OR Apache-2.0 |
+| `spake2-android` (Muntashir Al-Islam) | LGPL-3.0 |
+| `sun-security-android` (Muntashir Al-Islam) | GPL-2.0 + Classpath Exception |
+| `conscrypt-android` (Google / Conscrypt Contributors) | Apache-2.0 |
+| `bcprov-jdk15to18` (Bouncy Castle) | MIT / Bouncy Castle |
+| AndroidX / Jetpack Compose / Kotlin | Apache-2.0 |
+
+<sub>※ 「Android」「Google Play」は Google LLC の、「Galaxy」「One UI」は Samsung Electronics Co., Ltd. の商標または登録商標です。その他の製品名・サービス名は各社の商標です。本アプリは各社および対象アプリ提供元とは関係のない非公式ツールです。</sub>
 
 ---
 

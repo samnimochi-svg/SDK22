@@ -168,9 +168,7 @@ android {
   packaging {
     resources {
       excludes += setOf(
-        "META-INF/version-control-info.textproto",
-        "META-INF/LICENSE*",
-        "META-INF/NOTICE*"
+        "META-INF/version-control-info.textproto"
       )
     }
   }

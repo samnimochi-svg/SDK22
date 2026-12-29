@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Security
@@ -45,7 +44,6 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.model.AdbState
 import com.example.model.AdbStatus
-import com.example.ui.theme.CobaltPrimary
 import com.example.ui.theme.GreenSafe
 
 @Composable
