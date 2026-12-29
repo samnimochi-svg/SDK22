@@ -4,26 +4,27 @@
 
 <br />
 
-<img src="app_icon.jpg" alt="SDK22 App Icon" width="112" height="112" />
+<img src="app_icon.jpg" alt="SDK22 App Icon" width="104" height="104" />
 
 # SDK22
 
-**Android 14以降でブロックされる古いAPK（targetSdk 22以下）を、<br />PC不要・端末ローカルのワイヤレスデバッグで安全にインストール**
+**Android 14以降で拒否される古いAPK（targetSdk 22以下）を、PC不要・端末内だけで安全にインストール**
 
 <br />
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-2563EB?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
-[![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
-[![Target SDK](https://img.shields.io/badge/Target%20SDK-36-06B6D4?style=for-the-badge)](https://developer.android.com)
-[![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![License: GPL v3](https://img.shields.io/badge/GPLv3-2563EB?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
+[![Android](https://img.shields.io/badge/Android%207.0%2B-10B981?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
+[![Target SDK](https://img.shields.io/badge/Target%2036-06B6D4?style=for-the-badge)](https://developer.android.com)
+[![Compose](https://img.shields.io/badge/Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 
 <br />
 
-[![Download APK](https://img.shields.io/badge/📥%20最新APKをダウンロード-v1.0%20(SDK22.apk)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samnimochi-svg/SDK22/releases/download/v_1.0/SDK22.apk)
+[![Download APK](https://img.shields.io/badge/APKをダウンロード-v1.0-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samnimochi-svg/SDK22/releases/download/v_1.0/SDK22.apk)
 
 <br />
 
-[概要](#-概要) • [主な特徴](#-主な特徴) • [仕組み](#-仕組みの全体像) • [使い方](#-使い方) • [セキュリティ診断](#-事前セキュリティ診断) • [使用権限](#-アプリが使用する権限) • [技術スタック](#-技術スタックセキュリティ対策) • [ライセンス](#-ライセンス)
+[概要](#-概要) • [特徴](#-主な特徴) • [仕組み](#-仕組みの全体像) • [使い方](#-使い方)  
+[診断基準](#-事前セキュリティ診断) • [権限](#-アプリが使用する権限) • [技術詳細](#-技術スタックセキュリティ対策)
 
 </div>
 
@@ -31,21 +32,17 @@
 
 ## 📖 概要
 
-**SDK22** は、端末に保存された **Galax-Shh** の APK ファイルを、Android 標準の**ワイヤレスデバッグ**機能を利用してインストールするアプリです。
+**SDK22** は、端末に保存された **Galax-Shh** の APK ファイルを、Android 標準の**ワイヤレスデバッグ**機能でインストールするアプリです。
 
-Android 14 以降では通常インストーラーからブロックされてしまう古いアプリ（`targetSdkVersion 22` 以下）を、端末内のローカル ADB 接続経由でバイパスしてインストールできます。
+Android 14 以降でブロックされてしまう古いアプリ（`targetSdkVersion 22` 以下）を、端末内のローカル ADB 接続経由でバイパスしてインストールできます。
 
 > ※ アプリアイコンはアプリの機能と一切関係ありません。
 
-<div align="center">
-
 | 項目 | 内容 |
-| :---: | :---: |
-| **対応ファイル形式** | ![APK](https://img.shields.io/badge/.apk-2563EB?style=flat-square) ![APKS](https://img.shields.io/badge/.apks-0284C7?style=flat-square) ![APKM](https://img.shields.io/badge/.apkm-06B6D4?style=flat-square) ![ZIP](https://img.shields.io/badge/.zip-475569?style=flat-square) |
-| **対応言語** | ![日本語](https://img.shields.io/badge/日本語-0F172A?style=flat-square) ![English](https://img.shields.io/badge/English-0F172A?style=flat-square) ![한국어](https://img.shields.io/badge/한국어-0F172A?style=flat-square) |
-| **動作確認端末** | **Galaxy Z Fold7** / **One UI 8.5** |
-
-</div>
+| :--- | :--- |
+| **対応形式** | ![APK](https://img.shields.io/badge/.apk-2563EB?style=flat-square) ![APKS](https://img.shields.io/badge/.apks-0284C7?style=flat-square) ![APKM](https://img.shields.io/badge/.apkm-06B6D4?style=flat-square) ![ZIP](https://img.shields.io/badge/.zip-475569?style=flat-square) |
+| **対応言語** | ![日本語](https://img.shields.io/badge/日本語-0F172A?style=flat-square) ![English](https://img.shields.io/badge/EN-0F172A?style=flat-square) ![한국어](https://img.shields.io/badge/한국어-0F172A?style=flat-square) |
+| **動作確認** | **Galaxy Z Fold7**（One UI 8.5） |
 
 ---
 
@@ -53,47 +50,63 @@ Android 14 以降では通常インストーラーからブロックされてし
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🚀 古いアプリのインストール対応</h3>
-      <p>Android 14 以降で通常インストーラーに拒否される <b>targetSdk 22 以下</b>のアプリを、ローカルのワイヤレスデバッグ（<code>--bypass-low-target-sdk-block</code>）経由でインストールできます。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛡️ 事前セキュリティ診断</h3>
-      <p>すべての APK について、デジタル署名・分割 APK の改ざん・高リスクな権限の組み合わせを端末ローカルで自動診断。確認と同意のうえで安全にインストールできます。</p>
+    <td>
+      <b>🚀 古いアプリのインストール対応</b><br />
+      Android 14 以降で通常インストーラーに拒否される <b>targetSdk 22 以下</b>の APK を、ローカルのワイヤレスデバッグ（<code>--bypass-low-target-sdk-block</code>）経由でインストールできます。
     </td>
   </tr>
+</table>
+
+<table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🔔 かんたん Wi-Fi ペアリング</h3>
-      <p>開発者オプションのペア設定画面を開くだけで mDNS によりポートを自動検出。通知エリアから「画面の6桁コード」を入力・送信するだけでペアリングが完了します。</p>
+    <td>
+      <b>🛡️ 事前セキュリティ診断</b><br />
+      すべての APK について、デジタル署名・分割 APK の改ざん・高リスクな権限の組み合わせを端末ローカルで自動診断。確認と同意のうえで安全にインストールできます。
     </td>
-    <td width="50%" valign="top">
-      <h3>🔑 2回目以降の自動接続</h3>
-      <p>初回ペアリング後の鍵情報は端末内に安全に保持（クラウドバックアップ対象外）されるため、次回からは再ペアリング不要でスムーズに接続できます。</p>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>
+      <b>🔔 かんたん Wi-Fi ペアリング</b><br />
+      開発者オプションのペア設定画面を開くだけで mDNS によりポートを自動検出。通知エリアから「画面の6桁コード」を入力・送信するだけで完了します。
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>
+      <b>🔑 2回目以降の自動接続</b><br />
+      初回ペアリング後の鍵情報は端末内に安全に保持（クラウドバックアップ対象外）されるため、次回からは再ペアリング不要でスムーズに接続できます。
     </td>
   </tr>
 </table>
 
 <div align="center">
-  <img src="docs/feature_flow.jpg" alt="Wi-Fiペアリング → 事前セキュリティ診断 → 安全にインストール" width="100%" />
+  <img src="docs/feature_flow.jpg" alt="Wi-Fi接続 → 事前セキュリティ診断 → インストール完了" width="100%" />
   <br />
-  <sub><b>STEP 1</b> ワイヤレスデバッグ接続　━━━▶　<b>STEP 2</b> 端末ローカル監査　━━━▶　<b>STEP 3</b> バイパスインストール完了</sub>
+  <sub><b>1.</b> 接続　▸　<b>2.</b> 監査　▸　<b>3.</b> 完了</sub>
 </div>
 
 ---
 
 ## 🏗️ 仕組みの全体像
 
-外部サーバーには一切通信せず、**すべて端末ローカル**で解析・診断・インストールが完結します。
+外部サーバーには一切通信せず、**すべて端末ローカル**で完結します。
 
 ```mermaid
-flowchart LR
-    A["📦 APK / APKS / APKM<br/>(端末ストレージ)"] --> B["🔍 ApkParser<br/>展開・情報抽出"]
-    B --> C["🛡️ SecurityAuditor<br/>署名・権限リスク診断"]
-    C --> D{"👤 ユーザー確認<br/>(危険時は同意必須)"}
-    D -- 承認 --> E["⚙️ AdbInstaller<br/>bypassフラグ実行"]
-    E --> F["📶 ローカルADB<br/>(TLS / Spake2)"]
-    F --> G["✅ 端末にインストール完了"]
+flowchart TD
+    A["📦 APK / APKS / APKM<br/>端末ストレージから選択"]
+    B["🔍 ApkParser<br/>展開・メタデータ抽出"]
+    C["🛡️ SecurityAuditor<br/>署名・権限リスク診断"]
+    D["👤 ユーザー確認<br/>危険判定時は同意必須"]
+    E["⚙️ AdbInstaller<br/>bypassフラグで実行"]
+    F["📶 ローカル ADB<br/>TLS / Spake2 接続"]
+    G["✅ インストール完了"]
+
+    A --> B --> C --> D --> E --> F --> G
 
     style A fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
     style B fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
@@ -108,36 +121,44 @@ flowchart LR
 
 ## 🚀 使い方
 
-### 1. 初回セットアップ（ワイヤレスデバッグのペアリング）
+### 1. 初回セットアップ（ペアリング）
 
 ```mermaid
-sequenceDiagram
-    actor U as ユーザー
-    participant App as SDK22 アプリ
-    participant N as 通知エリア (RemoteInput)
-    participant S as 開発者オプション
+flowchart TD
+    P1["📱 SDK22<br/>通知を許可 & 設定を開く"]
+    P2["⚙️ 開発者オプション<br/>ワイヤレスデバッグ ON"]
+    P3["⚙️ 開発者オプション<br/>6桁コード画面を表示したまま維持"]
+    P4["📡 SDK22 (mDNS)<br/>ポートを自動検出"]
+    P5["🔔 通知エリア<br/>［コード入力］から6桁送信"]
+    P6["✅ ペアリング完了 & 自動接続"]
 
-    U->>App: 通知権限を許可 & 「開発者オプションを開く」
-    App->>App: mDNS でペア設定ポートを自動監視開始
-    U->>S: 「ワイヤレスデバッグ」を ON
-    U->>S: 「専用コードによるデバイスのペア設定」を表示
-    Note over S: ポップアップを表示したまま維持
-    S-->>App: ポート自動検出 (_adb-tls-pairing._tcp)
-    App->>N: 「ペア設定コードの入力」通知を表示
-    U->>N: ［コード入力］または ﹀ から6桁コード送信
-    N->>App: コード＆ポートを受け取り TLS/Spake2 ペアリング
-    App-->>N: ✅ ペアリング完了通知 & 自動接続
+    P1 --> P2 --> P3 --> P4 --> P5 --> P6
+
+    style P1 fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
+    style P2 fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style P3 fill:#78350F,stroke:#F59E0B,stroke-width:2px,color:#FFFBEB
+    style P4 fill:#1E293B,stroke:#06B6D4,stroke-width:2px,color:#F8FAFC
+    style P5 fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style P6 fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5
 ```
 
-| ステップ | 操作内容 | ポイント |
-| :---: | :--- | :--- |
-| **1** | 端末を **Wi-Fi に接続**します | ワイヤレスデバッグには Wi-Fi 接続が必須です |
-| **2** | 開発者向けオプションを有効化します | 未有効の場合：<kbd>設定</kbd> → <kbd>端末情報</kbd> → <kbd>ソフトウェア情報</kbd> → <kbd>ビルド番号</kbd> を **7回タップ** → パターン/PIN 入力 |
-| **3** | アプリ初回起動時に**通知を許可**します | 通知から直接コードを入力するために必要です |
-| **4** | アプリの <kbd>開発者オプションを開く</kbd> をタップし、「**ワイヤレスデバッグ**」を **ON** にします | ※グレーアウトして ON にできない場合（Galaxy端末等）は、セキュリティ設定の「**自動ブロッカー**」を一時的に OFF にしてください |
-| **5** | 「**専用コードによるデバイスのペア設定**」をタップし、Wi-Fi ペア設定コードを表示します | **ポップアップを表示した状態**のまま次に進みます |
-| **6** | 画面上部の通知ポップアップ、またはステータスバー通知の <kbd>コード入力</kbd>（または右端の <kbd>﹀</kbd>）をタップします | アプリ画面に切り替えるとコードが無効化されます |
-| **7** | 画面に表示されている **6桁のコード** を入力して送信します | ペアリング完了通知が表示されれば完了です 🎉 |
+**1.** 端末を **Wi-Fi に接続**します。  
+> ワイヤレスデバッグには Wi-Fi 接続が必須です。
+
+**2.** 開発者向けオプションを有効化します。  
+> 未有効の場合：<kbd>設定</kbd> → <kbd>端末情報</kbd> → <kbd>ソフトウェア情報</kbd> → <kbd>ビルド番号</kbd> を **7回タップ** → パターン/PIN 入力
+
+**3.** アプリ初回起動時に表示される**通知の許可**を有効にします。
+
+**4.** アプリの <kbd>開発者オプションを開く</kbd> をタップし、「**ワイヤレスデバッグ**」を **ON** にします。  
+> ⚠️ **Galaxy 端末など**でグレーアウトして ON にできない場合は、セキュリティ設定の「**自動ブロッカー**」を一時的に **OFF** にしてください。
+
+**5.** 「**専用コードによるデバイスのペア設定**」をタップし、Wi-Fi ペア設定コードを表示します。  
+> **※ このポップアップを表示した状態**のまま次に進みます（アプリ画面へ戻るとコードが無効化されます）。
+
+**6.** 上部の通知ポップアップ、またはステータスバー通知の <kbd>コード入力</kbd>（右端の <kbd>﹀</kbd>）をタップします。
+
+**7.** 画面に表示された **6桁のコード** を入力・送信し、完了通知が出ればペアリング完了です 🎉
 
 ---
 
@@ -145,75 +166,99 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    S1["1️⃣ アプリ内で「ファイルを選択」<br/>(.apk / .apks / .apkm)"] --> S2["2️⃣ 事前セキュリティ診断結果を確認"]
-    S2 --> S3{"危険判定あり？"}
-    S3 -- はい --> S4["☑️ 同意チェックを ON"]
-    S3 -- いいえ --> S5["3️⃣ 「ADBでインストール」をタップ"]
-    S4 --> S5
-    S5 --> S6["4️⃣ Google Play プロテクト警告<br/>「詳細」→ 内容確認 →「インストールする」"]
-    S6 --> S7["5️⃣ インストール完了！<br/>本アプリ削除 または ワイヤレスデバッグ OFF"]
+    I1["1️⃣ ファイルを選択<br/>.apk / .apks / .apkm"]
+    I2["2️⃣ 事前セキュリティ診断を確認"]
+    I3["⚠️ 危険判定がある場合のみ<br/>同意チェックを ON"]
+    I4["3️⃣ ADBでインストールをタップ"]
+    I5["4️⃣ Playプロテクト警告<br/>詳細 → 内容確認 → インストールする"]
+    I6["5️⃣ インストール完了！<br/>本アプリ削除 または デバッグOFF"]
 
-    style S1 fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
-    style S2 fill:#1E293B,stroke:#06B6D4,stroke-width:2px,color:#F8FAFC
-    style S3 fill:#78350F,stroke:#F59E0B,stroke-width:2px,color:#FFFBEB
-    style S4 fill:#7F1D1D,stroke:#EF4444,stroke-width:2px,color:#FEF2F2
-    style S5 fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
-    style S6 fill:#78350F,stroke:#F59E0B,stroke-width:2px,color:#FFFBEB
-    style S7 fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5
+    I1 --> I2 --> I3 --> I4 --> I5 --> I6
+
+    style I1 fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
+    style I2 fill:#1E293B,stroke:#06B6D4,stroke-width:2px,color:#F8FAFC
+    style I3 fill:#7F1D1D,stroke:#EF4444,stroke-width:2px,color:#FEF2F2
+    style I4 fill:#1E293B,stroke:#2563EB,stroke-width:2px,color:#F8FAFC
+    style I5 fill:#78350F,stroke:#F59E0B,stroke-width:2px,color:#FFFBEB
+    style I6 fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5
 ```
 
-1. アプリ内の <kbd>ファイルを選択</kbd> をタップし、インストールしたい APK ファイルを選択します。
+1. アプリ内の <kbd>ファイルを選択</kbd> から、インストールしたい APK ファイルを選びます。
 2. 表示される**事前セキュリティ診断結果**を確認します。
-3. 同意チェック（危険が無いと判断した場合は表示されません）を入れ、<kbd>ADBでインストール</kbd> をタップします。
-4. Google Play プロテクトの警告ポップアップが表示された場合は、<kbd>詳細</kbd> をタップして内容を確認し、納得できたら <kbd>インストールする</kbd> をタップして認証します。  
-   > ⚠️ **注意**: そのまま <kbd>OK</kbd> をタップすると「ブロックしました」の了承となり、インストールされません。
-5. インストール完了後は、本アプリは不要のためアンインストールして問題ありません。端末に残す場合は、セキュリティのため**ワイヤレスデバッグを OFF** にしてください。
+3. 同意チェック（危険が無い場合は非表示）を入れ、<kbd>ADBでインストール</kbd> をタップします。
+4. Google Play プロテクトの警告が出たら、<kbd>詳細</kbd> → 内容確認 → <kbd>インストールする</kbd> の順にタップして認証します。
+
+> [!WARNING]
+> 警告画面でそのまま <kbd>OK</kbd> をタップすると「ブロックしました」の了承となり、インストールされません。
+
+5. 完了後は本アプリを削除して問題ありません。端末に残す場合は、セキュリティのため**ワイヤレスデバッグを OFF** にしてください。
 
 ---
 
 ## 🛡️ 事前セキュリティ診断
 
-APK 選択時に端末ローカルで自動監査を行い、リスクレベルを3段階でわかりやすく表示します。
+APK 選択時に端末ローカルで自動監査し、3段階のリスクレベルで表示します。
 
-| 判定 | 主なチェック項目 |
-| :---: | :--- |
-| ![SAFE](https://img.shields.io/badge/安全-SAFE-10B981?style=flat-square) | 有効な署名証明書 / 分割 APK 間の署名一致 / targetSdk 29 以上 / 要求権限なし |
-| ![WARNING](https://img.shields.io/badge/注意-WARNING-F59E0B?style=flat-square) | 古い `targetSdk`（28 以下）/ 期限切れ証明書 / 連絡先・マイク・カメラ＋通信権限 / 全ファイルアクセス（`MANAGE_EXTERNAL_STORAGE`）/ 他アプリインストール要求 等 |
-| ![DANGEROUS](https://img.shields.io/badge/危険-DANGEROUS-EF4444?style=flat-square) | 未署名またはデバッグ証明書（Android Debug）/ 分割 APK 署名不一致 / SMS＋通信権限の組み合わせ / ユーザー補助＋オーバーレイ権限 / `targetSdk 22 以下` かつ機微権限（※インストール前に明示的な同意チェックが必要） |
+> [!TIP]
+> **![安全](https://img.shields.io/badge/安全-SAFE-10B981?style=flat-square)　低リスク**  
+> 有効な署名証明書 / 分割 APK の署名一致 / `targetSdk 29` 以上 / 要求権限なし
 
-> ※ 診断結果は端末ローカルでの簡易解析であり、完全な安全性を保証するものではありません。
+> [!WARNING]
+> **![注意](https://img.shields.io/badge/注意-WARNING-F59E0B?style=flat-square)　確認推奨**  
+> 古い `targetSdk`（28 以下）/ 期限切れ証明書 / 連絡先・マイク・カメラ＋通信権限 / 全ファイルアクセス（`MANAGE_EXTERNAL_STORAGE`）/ 他アプリインストール要求 等
+
+> [!CAUTION]
+> **![危険](https://img.shields.io/badge/危険-DANGEROUS-EF4444?style=flat-square)　同意チェック必須**  
+> 未署名またはデバッグ証明書 / 分割 APK 署名不一致 / SMS＋通信権限の組み合わせ / ユーザー補助＋オーバーレイ権限 / `targetSdk 22 以下` かつ機微権限
+
+<sub>※ 診断結果は端末ローカルでの簡易解析であり、完全な安全性を保証するものではありません。</sub>
 
 ---
 
 ## 🔒 アプリが使用する権限
 
-最小限の権限のみを要求し、不要なレガシー権限（`READ_PHONE_STATE` / `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`）はマニフェストレベルで明示的に除外しています。
+最小限の権限のみを要求し、不要なレガシー権限（`READ_PHONE_STATE` / `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`）はマニフェストで明示的に除外しています。
 
-| 権限 | 用途 | 必須理由 |
-| :--- | :--- | :--- |
-| `POST_NOTIFICATIONS` | 通知エリアからのコード入力 | 6桁のペア設定コードを設定画面のまま送信するため |
-| `INTERNET` | ローカル ADB 通信 | 端末内（`127.0.0.1`）でのワイヤレスデバッグ接続のため |
-| `ACCESS_NETWORK_STATE` | Wi-Fi 状態の確認 | ワイヤレスデバッグ利用可否を確認するため |
+<table>
+  <tr>
+    <td>
+      <b>🔔 <code>POST_NOTIFICATIONS</code></b><br />
+      設定画面を離れず、通知エリアから6桁のペア設定コードを直接入力・送信するために使用します。
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <b>🌐 <code>INTERNET</code></b><br />
+      端末内（<code>127.0.0.1</code>）でのローカルワイヤレスデバッグ接続のみに使用します。
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <b>📶 <code>ACCESS_NETWORK_STATE</code></b><br />
+      ワイヤレスデバッグが利用可能な Wi-Fi 接続状態の確認に使用します。
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 🧩 技術スタック・セキュリティ対策
 
 <details>
-<summary><b>開発者向けの詳細を表示する（クリックで展開）</b></summary>
+<summary><b>開発者向けの詳細を表示（タップで展開）</b></summary>
 
 <br />
 
-### 主要ライブラリ・構成
-- **UI**: Jetpack Compose / Material Design 3（ダークモード・ライトモード高コントラスト対応）
+**主要ライブラリ・構成**
+- **UI**: Jetpack Compose / Material Design 3（ダーク・ライト両対応）
 - **ADB 通信**: `libadb-android` (3.1.1) / `conscrypt-android` (2.5.2) / `spake2-android` / `sun-security-android` (1.1)
 - **アーキテクチャ**: MVVM（`ViewModel` + `StateFlow`）＋ Kotlin Coroutines
 
-### リリースビルド・改ざん対策
-- **R8 難読化 & リソース縮小**: `isMinifyEnabled = true` / `isShrinkResources = true`、パッケージフラット化（`-repackageclasses 'o'`）、リリース時ログ出力除去（`-assumenosideeffects`）
-- **JNI 保護**: Conscrypt / Spake2（`io.github.muntashirakon.crypto.**`）のネイティブ連携クラスを安全に保持
-- **リビルド・改ざん検知 (`AppIntegrityGuard`)**: ビルド時署名証明書の SHA-256 とパッケージ名を XOR 難読化して検証し、再署名リビルドや `debuggable` 注入・デバッガ接続を検出
-- **バックアップ除外**: `android:allowBackup="false"` およびローカル ADB 鍵ファイル（`adb_key.pk8` / `adb_cert.der`）のクラウドバックアップ・端末間転送除外
+**リリースビルド・改ざん対策**
+- **R8 難読化 & リソース縮小**: `isMinifyEnabled = true` / `isShrinkResources = true`、パッケージフラット化（`-repackageclasses 'o'`）、リリース時ログ除去（`-assumenosideeffects`）
+- **JNI 保護**: Conscrypt / Spake2（`io.github.muntashirakon.crypto.**`）のネイティブ連携クラスを保持
+- **リビルド・改ざん検知 (`AppIntegrityGuard`)**: 署名証明書 SHA-256 とパッケージ名を XOR 難読化して検証し、再署名・`debuggable` 注入・デバッガ接続を検出
+- **バックアップ除外**: `android:allowBackup="false"` およびローカル ADB 鍵（`adb_key.pk8` / `adb_cert.der`）のクラウド・端末間転送除外
 
 </details>
 
