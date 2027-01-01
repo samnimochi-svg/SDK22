@@ -19,7 +19,7 @@
 
 <br />
 
-[![Download APK](https://img.shields.io/badge/APKをダウンロード-v1.0-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samnimochi-svg/SDK22/releases/download/v_1.0/SDK22.apk)
+[![Download APK](https://img.shields.io/badge/APKをダウンロード-最新版-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samnimochi-svg/SDK22/releases/latest/download/SDK22.apk)
 
 <br />
 
