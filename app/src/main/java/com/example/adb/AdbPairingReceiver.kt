@@ -92,6 +92,8 @@ class AdbPairingReceiver : BroadcastReceiver() {
                         false,
                         err
                     )
+                    // 失敗時はすぐ再入力できるように、入力通知を1回だけ出し直す
+                    AdbNotificationHelper.showPairingNotification(context, host, finalPort)
                 }
             } finally {
                 pendingResult.finish()

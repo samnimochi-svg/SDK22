@@ -8,7 +8,7 @@
 
 # SDK22
 
-**Android 14以降で拒否される古いAPK（targetSdk 22以下）を、PC不要・端末内だけで安全にインストール**
+**Galax-Shh（targetSdk 22以下）の APK を、PC不要・端末内だけでインストール**
 
 <br />
 
@@ -32,15 +32,19 @@
 
 ## 📖 概要
 
-**SDK22** は、端末に保存された **Galax-Shh** の APK ファイルを、Android 標準の**ワイヤレスデバッグ**機能でインストールするアプリです。
+**SDK22** は、**Galax-Shh アプリのインストール用に用意した**専用ツールです。端末に保存された **Galax-Shh** の `.apk` ファイルを、Android 標準の**ワイヤレスデバッグ**機能（ローカル ADB 接続）経由でインストールします。
 
-Android 14 以降でブロックされてしまう古いアプリ（`targetSdkVersion 22` 以下）を、端末内のローカル ADB 接続経由でバイパスしてインストールできます。
+> [!IMPORTANT]
+> **なぜ Android 14 以降では通常インストールできないのか**  
+> Android 14 以降でターゲット SDK（API レベル）22 以下のアプリがインストールできない理由は、**OS に導入された厳格なセキュリティ保護機能を、マルウェアが意図的に回避するのを防ぐため**です。  
+> 本アプリ（SDK22）は、この制限により通常インストーラーでは導入できない **Galax-Shh アプリをインストールする目的のみ**で用意しています。出所不明なアプリや他用途での安易な使用は避けてください。
 
 > ※ アプリアイコンはアプリの機能と一切関係ありません。
 
 | 項目 | 内容 |
 | :--- | :--- |
-| **対応形式** | ![APK](https://img.shields.io/badge/.apk-2563EB?style=flat-square) ![APKS](https://img.shields.io/badge/.apks-0284C7?style=flat-square) ![APKM](https://img.shields.io/badge/.apkm-06B6D4?style=flat-square) ![ZIP](https://img.shields.io/badge/.zip-475569?style=flat-square) |
+| **対象アプリ** | **Galax-Shh**（`targetSdk 22` 以下） |
+| **対応形式** | ![APK](https://img.shields.io/badge/.apk%20専用-2563EB?style=flat-square) |
 | **対応言語** | ![日本語](https://img.shields.io/badge/日本語-0F172A?style=flat-square) ![English](https://img.shields.io/badge/EN-0F172A?style=flat-square) ![한국어](https://img.shields.io/badge/한국어-0F172A?style=flat-square) |
 | **動作確認** | **Galaxy Z Fold7**（One UI 8.5） |
 
@@ -51,8 +55,8 @@ Android 14 以降でブロックされてしまう古いアプリ（`targetSdkVe
 <table>
   <tr>
     <td>
-      <b>🚀 古いアプリのインストール対応</b><br />
-      Android 14 以降で通常インストーラーに拒否される <b>targetSdk 22 以下</b>の APK を、ローカルのワイヤレスデバッグ（<code>--bypass-low-target-sdk-block</code>）経由でインストールできます。
+      <b>🚀 Galax-Shh のインストール対応</b><br />
+      Android 14 以降で通常インストーラーに拒否される <b>Galax-Shh</b>（<code>targetSdk 22</code> 以下）の APK を、ローカルのワイヤレスデバッグ（<code>--bypass-low-target-sdk-block</code>）経由でインストールできます。
     </td>
   </tr>
 </table>
@@ -61,7 +65,7 @@ Android 14 以降でブロックされてしまう古いアプリ（`targetSdkVe
   <tr>
     <td>
       <b>🛡️ 事前セキュリティ診断</b><br />
-      すべての APK について、デジタル署名・分割 APK の改ざん・高リスクな権限の組み合わせを端末ローカルで自動診断。確認と同意のうえで安全にインストールできます。
+      対象 APK について、デジタル署名・高リスクな権限の組み合わせを端末ローカルで自動診断。確認と同意のうえで安全にインストールできます。
     </td>
   </tr>
 </table>
@@ -98,7 +102,7 @@ Android 14 以降でブロックされてしまう古いアプリ（`targetSdkVe
 
 ```mermaid
 flowchart TD
-    A["📦 APK / APKS / APKM<br/>端末ストレージから選択"]
+    A["📦 Galax-Shh (APK)<br/>端末ストレージから選択"]
     B["🔍 ApkParser<br/>展開・メタデータ抽出"]
     C["🛡️ SecurityAuditor<br/>署名・権限リスク診断"]
     D["👤 ユーザー確認<br/>危険判定時は同意必須"]
@@ -166,7 +170,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    I1["1️⃣ ファイルを選択<br/>.apk / .apks / .apkm"]
+    I1["1️⃣ ファイルを選択<br/>Galax-Shh の .apk"]
     I2["2️⃣ 事前セキュリティ診断を確認"]
     I3["⚠️ 危険判定がある場合のみ<br/>同意チェックを ON"]
     I4["3️⃣ ADBでインストールをタップ"]
@@ -183,7 +187,7 @@ flowchart TD
     style I6 fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5
 ```
 
-1. アプリ内の <kbd>ファイルを選択</kbd> から、インストールしたい APK ファイルを選びます。
+1. アプリ内の <kbd>ファイルを選択</kbd> から、**Galax-Shh** の `.apk` ファイルを選びます。
 2. 表示される**事前セキュリティ診断結果**を確認します。
 3. 同意チェック（危険が無い場合は非表示）を入れ、<kbd>ADBでインストール</kbd> をタップします。
 4. Google Play プロテクトの警告が出たら、<kbd>詳細</kbd> → 内容確認 → <kbd>インストールする</kbd> の順にタップして認証します。
@@ -201,7 +205,7 @@ APK 選択時に端末ローカルで自動監査し、3段階のリスクレベ
 
 > [!TIP]
 > **![安全](https://img.shields.io/badge/安全-SAFE-10B981?style=flat-square)　低リスク**  
-> 有効な署名証明書 / 分割 APK の署名一致 / `targetSdk 29` 以上 / 要求権限なし
+> 有効な署名証明書 / `targetSdk 29` 以上 / 要求権限なし
 
 > [!WARNING]
 > **![注意](https://img.shields.io/badge/注意-WARNING-F59E0B?style=flat-square)　確認推奨**  
@@ -209,7 +213,7 @@ APK 選択時に端末ローカルで自動監査し、3段階のリスクレベ
 
 > [!CAUTION]
 > **![危険](https://img.shields.io/badge/危険-DANGEROUS-EF4444?style=flat-square)　同意チェック必須**  
-> 未署名またはデバッグ証明書 / 分割 APK 署名不一致 / SMS＋通信権限の組み合わせ / ユーザー補助＋オーバーレイ権限 / `targetSdk 22 以下` かつ機微権限
+> 未署名またはデバッグ証明書 / SMS＋通信権限の組み合わせ / ユーザー補助＋オーバーレイ権限 / `targetSdk 22 以下` かつ機微権限
 
 <sub>※ 診断結果は端末ローカルでの簡易解析であり、完全な安全性を保証するものではありません。</sub>
 

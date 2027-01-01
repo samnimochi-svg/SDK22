@@ -72,6 +72,14 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
 
     private var mdnsHelper: AdbMdnsHelper? = null
 
+    // コード送信後に入力通知が再表示されるのを防ぐためのフラグ
+    @Volatile
+    private var isPairingInProgress = false
+
+    // ペアリングに成功したポート。同じポートが再検出されても入力通知は出さない
+    @Volatile
+    private var pairedPairingPort = -1
+
     init {
         try {
             Security.insertProviderAt(Conscrypt.newProvider(), 1)
@@ -160,12 +168,15 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
                     _discoveredPairingPort.value = port
                     prefs?.edit()?.putInt(KEY_LAST_PAIR_PORT, port)?.apply()
                     // Automatically issue/update pairing notification with freshly discovered port
-                    AdbNotificationHelper.showPairingNotification(
-                        context = context,
-                        host = service.host.ifEmpty { "127.0.0.1" },
-                        port = port,
-                        isLiveMdns = true
-                    )
+                    // ただし、送信処理中・接続済み・ペアリング成功済みのポートでは出さない
+                    if (!isPairingInProgress && !isConnected && port != pairedPairingPort) {
+                        AdbNotificationHelper.showPairingNotification(
+                            context = context,
+                            host = service.host.ifEmpty { "127.0.0.1" },
+                            port = port,
+                            isLiveMdns = true
+                        )
+                    }
                 }
             },
             onLost = {
@@ -198,10 +209,13 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
             return@withContext Result.failure(SecurityException("Integrity verification failed"))
         }
         val targetHost = host.trim().ifEmpty { "127.0.0.1" }
+        // status を更新する前に立てる（status の変化で mDNS 検出が再実行されるため）
+        isPairingInProgress = true
         _status.value = _status.value.copy(isConnecting = true, errorMessage = null)
         try {
             val success = pair(targetHost, port, pairingCode.trim())
             if (success) {
+                pairedPairingPort = port
                 prefs?.edit()?.apply {
                     putBoolean(KEY_IS_PAIRED, true)
                     putString(KEY_LAST_HOST, targetHost)
@@ -232,6 +246,8 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
                 errorMessage = msg
             )
             Result.failure(e)
+        } finally {
+            isPairingInProgress = false
         }
     }
 
@@ -363,6 +379,7 @@ class AdbManager private constructor() : AbsAdbConnectionManager() {
     }
 
     fun resetPairing() {
+        pairedPairingPort = -1
         prefs?.edit()?.putBoolean(KEY_IS_PAIRED, false)?.apply()
         disconnectSession()
         _status.value = AdbStatus(state = AdbState.UNPAIRED)
